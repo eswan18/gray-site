@@ -82,20 +82,10 @@ const inline = "rounded-[6px] bg-chip px-1.5 py-0.5 text-[0.86em] text-fg";
 
   <section class="mt-20 sm:mt-28">
     <div class="grid gap-x-12 lg:grid-cols-[1fr_1.15fr]">
-      <h2 class={h2}>Filters are SQL</h2>
-      <div>
-        <p class:list={[prose, "lg:mt-0"]}>
-          There's no query language to learn. A saved filter is a real SQL <code class={inline}>WHERE</code> clause over
-          your tasks, run by Postgres, which only ever lets it see your own. If you can write
-          <code class={inline}>priority &lt;= 2 AND due_date &lt; CURRENT_DATE + 7</code>, you can write a filter.
-        </p>
-        <p class="mt-4 max-w-[34rem] text-[15px] leading-relaxed text-muted">
-          The columns: <code class="text-[0.9em] text-body"
-            >id, title, description, project, labels, priority, due_date, due_time, is_overdue, is_ready, is_recurring,
-            completed_at, created_at, updated_at</code
-          >.
-        </p>
-      </div>
+      <h2 class={h2}>SQL</h2>
+      <p class:list={[prose, "lg:mt-0"]}>
+        Write your filters in real SQL. No need to learn a bespoke language.
+      </p>
     </div>
     <div class:list={[frame, "mt-10"]}>
       <Screen
