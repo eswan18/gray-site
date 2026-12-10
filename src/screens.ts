@@ -43,14 +43,4 @@ export const SCREENS = {
     height: 562,
     narrow: { ...column, top: 60, height: 502 },
   },
-  task: {
-    name: "task",
-    capture: "task-desktop",
-    viewport: 1280,
-    width: 1280,
-    height: 760,
-    // The task's panel alone.
-    narrow: { left: 841, top: 0, width: 439, height: 760 },
-  },
-  phone: { name: "phone", capture: "overview-phone", viewport: 390, width: 390, height: 844 },
 } satisfies Record<string, Screen>;
