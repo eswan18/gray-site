@@ -95,23 +95,6 @@ const frame = "overflow-hidden rounded-xl border border-line-strong";
     </div>
   </section>
 
-  <section class="mt-20 sm:mt-28">
-    <div class="grid gap-x-12 lg:grid-cols-[1fr_1.15fr]">
-      <h2 class={h2}>A task, opened</h2>
-      <p class:list={[prose, "lg:mt-0"]}>
-        Open a task to see the rest of it: notes in markdown, its schedule, project, priority, labels and comments. It
-        opens over the list you came from, so you don't lose your place.
-      </p>
-    </div>
-    <div class:list={[frame, "mt-10"]}>
-      <Screen
-        screen={SCREENS.task}
-        sizes="(min-width: 1120px) 1072px, calc(100vw - 32px)"
-        alt="A task called “Renew passport” open in a panel beside a saved filter named “Errands this week”. The panel shows its notes with a short checklist, its due date, its project, priority P2, the label errand, and one comment."
-      />
-    </div>
-  </section>
-
   <section class="mt-20 grid items-center gap-x-12 gap-y-10 sm:mt-28 lg:grid-cols-[1fr_1.15fr]">
     <div>
       <h2 class={h2}>On a phone</h2>
