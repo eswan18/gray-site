@@ -25,7 +25,7 @@ npm run preview
 | `src/pages/index.astro` | The home page and its copy |
 | `src/screens.ts` | Which screenshots the page shows and how each is cropped |
 | `src/components/Screen.astro` | A screenshot, light or dark to match the reader, and closer-cropped on a phone |
-| `src/components/Terminal.astro` | Real `gray` output, from `src/cli/` |
+| `src/components/Terminal.astro` | Real `gray` output, from `src/cli/`; not on the page until the command-line client is announced, which says only that it is coming |
 | `src/styles/global.css` | The app's palette (light and dark), the slab, the fonts |
 | `public/` | Favicon, home-screen icon, link-preview image, `screens/` |
 | `scripts/` | What makes the screenshots, the command output and the link-preview image |

@@ -1,12 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Screen from "../components/Screen.astro";
-import Terminal from "../components/Terminal.astro";
 import { SCREENS } from "../screens";
 import { APP_URL, MCP_URL } from "../config";
-import add from "../cli/add.txt?raw";
-import ls from "../cli/ls.txt?raw";
-import where from "../cli/where.txt?raw";
 
 const cta =
   "inline-flex items-center rounded-full bg-inverse px-6 py-3 text-[17px] font-semibold text-on-inverse hover:opacity-90";
@@ -71,11 +67,9 @@ const inline = "rounded-[6px] bg-chip px-1.5 py-0.5 text-[0.86em] text-fg";
 
   <section class="mt-20 grid items-center gap-x-12 gap-y-8 sm:mt-28 lg:grid-cols-[1fr_1.35fr]">
     <div>
-      <h2 class={h2}>Type it the way you'd say it</h2>
+      <h2 class={h2}>Natural language</h2>
       <p class={prose}>
-        Quick add reads the line as you type. <code class={inline}>due fri 9am</code>, <code class={inline}>p2</code>
-        and <code class={inline}>#repairs</code> become a due date, a priority and a label, shown underneath before anything
-        is saved. If it guessed wrong, the × puts the words back in the title.
+        Gray intelligently parses due date, repeat interval, priority, and more from your task descriptions.
       </p>
     </div>
     <Screen
@@ -153,26 +147,9 @@ const inline = "rounded-[6px] bg-chip px-1.5 py-0.5 text-[0.86em] text-fg";
     </div>
   </section>
 
-  <section class="mt-20 sm:mt-28">
-    <div class="grid gap-x-12 lg:grid-cols-[1fr_1.15fr]">
-      <h2 class={h2}>From a terminal</h2>
-      <div>
-        <p class:list={[prose, "lg:mt-0"]}>
-          <code class={inline}>gray</code> is the command-line client. It signs in through your browser, adds, lists,
-          edits and completes tasks, and looks after projects, labels and saved filters. It reads the same shorthand as
-          quick add.
-        </p>
-        <p class="mt-4 max-w-[34rem] text-[15px] leading-relaxed text-muted">
-          It runs on macOS and Linux, and for now you build it from source.
-        </p>
-      </div>
-    </div>
-    <div class="mt-10">
-      <Terminal
-        runs={[add, ls, where]}
-        label="gray, in a terminal: adding a task, listing tasks, and listing by a WHERE clause"
-      />
-    </div>
+  <section class="mt-20 grid gap-x-12 sm:mt-28 lg:grid-cols-[1fr_1.15fr]">
+    <h2 class={h2}>From a terminal</h2>
+    <p class:list={[prose, "lg:mt-0"]}>A command-line client is coming soon.</p>
   </section>
 
   <section class="mt-20 grid gap-x-12 gap-y-8 sm:mt-28 lg:grid-cols-[1fr_1.15fr]">
