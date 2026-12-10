@@ -9,6 +9,10 @@ const cta =
 const h2 = "text-[28px] leading-[1.1] font-extrabold tracking-heading sm:text-[34px]";
 const prose = "mt-4 max-w-[34rem] text-[17px] leading-[1.6] text-body sm:text-[18px]";
 const frame = "overflow-hidden rounded-xl border border-line-strong";
+const card = "min-w-0 overflow-hidden rounded-[22px] border border-line-strong sm:rounded-[26px]";
+// The task's panel alone, cut from the desktop capture: the files the task
+// screen's narrow crop names.
+const taskPanel = { ...SCREENS.task, ...SCREENS.task.narrow, name: "task-narrow", narrow: undefined };
 ---
 
 <Layout>
@@ -93,27 +97,31 @@ const frame = "overflow-hidden rounded-xl border border-line-strong";
     </div>
   </section>
 
-  <section class="mt-20 sm:mt-28">
-    <h2 class={h2}>A task, opened</h2>
-    <div class:list={[frame, "mt-8"]}>
+  <!--
+    The task panel and the phone, with no words: three upright cards. From sm
+    up they share a row, each as wide as its shape needs for all three to
+    come out the same height (flex-grow is the capture's width over its
+    height); narrower, the panel sits above the two phones.
+  -->
+  <section class="mt-20 flex flex-col gap-4 sm:mt-28 sm:flex-row sm:gap-5 lg:gap-8">
+    <div class:list={[card, "sm:basis-0"]} style={`flex-grow: ${taskPanel.width / taskPanel.height}`}>
       <Screen
-        screen={SCREENS.task}
-        sizes="(min-width: 1120px) 1072px, calc(100vw - 32px)"
-        alt="A task called “Renew passport” open in a panel beside a saved filter named “Errands this week”. The panel shows its notes with a short checklist, its due date, its project, priority P2, the label errand, and one comment."
+        screen={taskPanel}
+        sizes="(min-width: 1120px) 388px, (min-width: 640px) 36vw, calc(100vw - 32px)"
+        alt="A task called “Renew passport”, opened: its notes with a short checklist, its due date, its project, priority P2, the label errand, and one comment."
       />
     </div>
-  </section>
-
-  <section class="mt-20 grid items-center gap-x-12 gap-y-10 sm:mt-28 lg:grid-cols-[1fr_1.15fr]">
-    <h2 class={h2}>On a phone</h2>
-    <div class="grid grid-cols-2 gap-3 sm:gap-6">
+    <div class="flex gap-3 sm:contents">
       {
         (["light", "dark"] as const).map((scheme) => (
-          <div class="overflow-hidden rounded-[22px] border border-line-strong sm:rounded-[30px]">
+          <div
+            class:list={[card, "basis-0"]}
+            style={`flex-grow: ${SCREENS.phone.width / SCREENS.phone.height}`}
+          >
             <Screen
               screen={SCREENS.phone}
               scheme={scheme}
-              sizes="(min-width: 1024px) 280px, calc(50vw - 28px)"
+              sizes="(min-width: 1120px) 310px, (min-width: 640px) 29vw, calc(50vw - 22px)"
               alt={`Gray's Overview on a phone, in the ${scheme} theme: today's date, then the overdue tasks and today's, and a round Add button at the bottom.`}
             />
           </div>
