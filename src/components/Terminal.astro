@@ -1,0 +1,28 @@
+---
+// Real output of gray, the command-line client, as text: each file in
+// src/cli/ is a command as typed ("$ gray ..."), then what it printed.
+// scripts/screens.mjs copies them from the captures.
+
+interface Props {
+  /** Files' contents, shown one after another. */
+  runs: string[];
+  label: string;
+}
+
+const { runs, label } = Astro.props;
+const blocks = runs.map((run) => {
+  const [command, ...output] = run.replace(/\n+$/, "").split("\n");
+  return { command: command.replace(/^\$ /, ""), output: output.join("\n") };
+});
+---
+
+<figure
+  class="overflow-hidden rounded-xl border border-line bg-raised"
+  aria-label={label}
+  role="group"
+>
+  <pre
+    class="overflow-x-auto px-4 py-4 text-[11.5px] leading-[1.65] sm:px-5 sm:text-[13px]"><code>{blocks.map((b, i) => (
+    <>{i > 0 && "\n"}<span class="text-muted select-none">$ </span><span class="font-medium text-fg">{b.command}</span>{"\n"}<span class="text-body">{b.output}</span>{"\n"}</>
+  ))}</code></pre>
+</figure>

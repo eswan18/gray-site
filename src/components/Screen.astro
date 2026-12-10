@@ -1,0 +1,63 @@
+---
+// A screenshot of the app in the reader's colour scheme: the dark capture
+// when they prefer dark, the light one otherwise; on a phone, the screen's
+// narrow crop where it has one. Its files and sizes come from src/screens.ts.
+import type { Screen } from "../screens";
+
+interface Props {
+  screen: Screen;
+  alt: string;
+  /** The sizes attribute: how wide the image is drawn, for choosing 1x or 2x. */
+  sizes: string;
+  /** Force one scheme rather than following the reader's. */
+  scheme?: "light" | "dark";
+  class?: string;
+  loading?: "eager" | "lazy";
+}
+
+const { screen, alt, sizes, scheme, class: className, loading = "lazy" } = Astro.props;
+type Scheme = "light" | "dark";
+const srcset = (name: string, s: Scheme, width: number) =>
+  `/screens/${name}-${s}-1x.webp ${width}w, /screens/${name}-${s}-2x.webp ${width * 2}w`;
+const phone = "(max-width: 639px)";
+const dark = "(prefers-color-scheme: dark)";
+const light = scheme ?? "light";
+const narrow = screen.narrow;
+---
+
+<picture>
+  {
+    narrow && (
+      <>
+        {!scheme && (
+          <source
+            media={`${phone} and ${dark}`}
+            srcset={srcset(`${screen.name}-narrow`, "dark", narrow.width)}
+            sizes="calc(100vw - 32px)"
+            width={narrow.width}
+            height={narrow.height}
+          />
+        )}
+        <source
+          media={phone}
+          srcset={srcset(`${screen.name}-narrow`, light, narrow.width)}
+          sizes="calc(100vw - 32px)"
+          width={narrow.width}
+          height={narrow.height}
+        />
+      </>
+    )
+  }
+  {!scheme && <source media={dark} srcset={srcset(screen.name, "dark", screen.width)} sizes={sizes} />}
+  <img
+    src={`/screens/${screen.name}-${light}-1x.webp`}
+    srcset={srcset(screen.name, light, screen.width)}
+    sizes={sizes}
+    width={screen.width}
+    height={screen.height}
+    alt={alt}
+    loading={loading}
+    decoding="async"
+    class:list={["block h-auto w-full", className]}
+  />
+</picture>

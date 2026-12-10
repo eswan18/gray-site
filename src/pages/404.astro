@@ -1,0 +1,14 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { APP_URL } from "../config";
+---
+
+<Layout title="Page not found">
+  <section class="pt-10 sm:pt-16">
+    <h1 class="text-[clamp(2.5rem,8vw,4.5rem)] leading-none font-black tracking-display">Page not found</h1>
+    <p class="mt-5 max-w-[34rem] text-[17px] leading-[1.6] text-body sm:text-[18px]">
+      There's nothing at this address. Go <a class="underline underline-offset-2" href="/">back to the home page</a>, or
+      to <a class="underline underline-offset-2" href={APP_URL}>the app</a> if that's where you meant to be.
+    </p>
+  </section>
+</Layout>

@@ -1,0 +1,208 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Screen from "../components/Screen.astro";
+import Terminal from "../components/Terminal.astro";
+import { SCREENS } from "../screens";
+import { APP_URL, MCP_URL } from "../config";
+import add from "../cli/add.txt?raw";
+import ls from "../cli/ls.txt?raw";
+import where from "../cli/where.txt?raw";
+
+const cta =
+  "inline-flex items-center rounded-full bg-inverse px-6 py-3 text-[17px] font-semibold text-on-inverse hover:opacity-90";
+const h2 = "text-[28px] leading-[1.1] font-extrabold tracking-heading sm:text-[34px]";
+const prose = "mt-4 max-w-[34rem] text-[17px] leading-[1.6] text-body sm:text-[18px]";
+const frame = "overflow-hidden rounded-xl border border-line-strong";
+const inline = "rounded-[6px] bg-chip px-1.5 py-0.5 text-[0.86em] text-fg";
+---
+
+<Layout>
+  <section
+    data-slab
+    class="relative isolate overflow-hidden rounded-2xl bg-bg px-6 pt-12 pb-10 text-fg sm:rounded-[28px] sm:px-12 sm:pt-20 sm:pb-14"
+  >
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 100 100"
+      overflow="visible"
+      class="pointer-events-none absolute right-0 bottom-0 -z-10 w-[104px] sm:w-[300px] lg:w-[360px]"
+    >
+      <!--
+        Gray's mark (public/favicon.svg) drawn into the slab's corner: its three
+        bands, rising to the right, and the small check beyond them, in the
+        mark's proportions, rotated about the corner (100, 100).
+      -->
+      <g transform="rotate(-45 100 100)">
+        <rect x="-300" y="30" width="800" height="2.8" class="fill-fg"></rect>
+        <rect x="-300" y="32.8" width="800" height="25.2" fill="#4B4B48"></rect>
+        <rect x="-300" y="58" width="800" height="12" fill="#8E8E8A"></rect>
+        <polyline points="90.8,76.5 90.8,85 109.2,85" fill="none" stroke="#4B4B48" stroke-width="4.2"></polyline>
+      </g>
+    </svg>
+    <h1 class="text-[clamp(3.6rem,13vw,9.5rem)] leading-[0.86] font-black tracking-display">Gray Tasks</h1>
+    <p class="mt-6 max-w-[20ch] text-[clamp(1.4rem,3.4vw,2.25rem)] leading-[1.15] font-medium text-body">
+      A boring way to keep track of everything you need to do.
+    </p>
+    <div class="mt-10 flex flex-col items-start gap-4 sm:mt-14 sm:flex-row sm:items-center sm:gap-6">
+      <a class={cta} href={APP_URL}>Sign in or request access</a>
+      <p class="max-w-[25ch] text-[15px] leading-snug text-muted sm:max-w-[34ch]">
+        Gray is invite-only for now. Once you've signed in, you can ask for access.
+      </p>
+    </div>
+  </section>
+
+  <div class:list={[frame, "mt-5 sm:mt-6"]}>
+    <Screen
+      screen={SCREENS.overview}
+      loading="eager"
+      sizes="(min-width: 1120px) 1072px, calc(100vw - 32px)"
+      alt="Gray's Overview on a desktop. A dark panel at the top shows today's date and how many tasks are due and late, beside a field to add a task. Below it, an Overdue list (expense the conference hotel, return library books, book flights home for the holidays), then Today's tasks, each with its project, priority and due time."
+    />
+  </div>
+
+  <section class="mt-20 grid gap-x-12 sm:mt-28 lg:grid-cols-[1fr_1.15fr]">
+    <h2 class={h2}>Projects, labels, dates</h2>
+    <p class:list={[prose, "lg:mt-0"]}>
+      Tasks go in projects, with labels, a priority, a due date and, if you like, a time. They can repeat: every day,
+      every other week, on the last day of the month. The Overview shows what's late, what's due today and what's
+      coming up, which is most of what you'll need to look at.
+    </p>
+  </section>
+
+  <section class="mt-20 grid items-center gap-x-12 gap-y-8 sm:mt-28 lg:grid-cols-[1fr_1.35fr]">
+    <div>
+      <h2 class={h2}>Type it the way you'd say it</h2>
+      <p class={prose}>
+        Quick add reads the line as you type. <code class={inline}>due fri 9am</code>, <code class={inline}>p2</code>
+        and <code class={inline}>#repairs</code> become a due date, a priority and a label, shown underneath before anything
+        is saved. If it guessed wrong, the × puts the words back in the title.
+      </p>
+    </div>
+    <Screen
+      screen={SCREENS.quickAdd}
+      sizes="(min-width: 1120px) 610px, (min-width: 1024px) 56vw, calc(100vw - 32px)"
+      class="rounded-2xl"
+      alt="Quick add on a project called Home, holding the line “Call the plumber about the tap due fri 9am p2 #repairs”. Under it, three chips: Tomorrow, 09:00; P2; and the label repairs, each with an × to undo it."
+    />
+  </section>
+
+  <section class="mt-20 sm:mt-28">
+    <div class="grid gap-x-12 lg:grid-cols-[1fr_1.15fr]">
+      <h2 class={h2}>Filters are SQL</h2>
+      <div>
+        <p class:list={[prose, "lg:mt-0"]}>
+          There's no query language to learn. A saved filter is a real SQL <code class={inline}>WHERE</code> clause over
+          your tasks, run by Postgres, which only ever lets it see your own. If you can write
+          <code class={inline}>priority &lt;= 2 AND due_date &lt; CURRENT_DATE + 7</code>, you can write a filter.
+        </p>
+        <p class="mt-4 max-w-[34rem] text-[15px] leading-relaxed text-muted">
+          The columns: <code class="text-[0.9em] text-body"
+            >id, title, description, project, labels, priority, due_date, due_time, is_overdue, is_ready, is_recurring,
+            completed_at, created_at, updated_at</code
+          >.
+        </p>
+      </div>
+    </div>
+    <div class:list={[frame, "mt-10"]}>
+      <Screen
+        screen={SCREENS.search}
+        sizes="(min-width: 1120px) 1072px, calc(100vw - 32px)"
+        alt="Gray's search screen with the WHERE clause “priority <= 2 AND due_date < CURRENT_DATE + 7”, a Run button and “Save as filter…”. Below, the four tasks it matched."
+      />
+    </div>
+  </section>
+
+  <section class="mt-20 sm:mt-28">
+    <div class="grid gap-x-12 lg:grid-cols-[1fr_1.15fr]">
+      <h2 class={h2}>A task, opened</h2>
+      <p class:list={[prose, "lg:mt-0"]}>
+        Open a task to see the rest of it: notes in markdown, its schedule, project, priority, labels and comments. It
+        opens over the list you came from, so you don't lose your place.
+      </p>
+    </div>
+    <div class:list={[frame, "mt-10"]}>
+      <Screen
+        screen={SCREENS.task}
+        sizes="(min-width: 1120px) 1072px, calc(100vw - 32px)"
+        alt="A task called “Renew passport” open in a panel beside a saved filter named “Errands this week”. The panel shows its notes with a short checklist, its due date, its project, priority P2, the label errand, and one comment."
+      />
+    </div>
+  </section>
+
+  <section class="mt-20 grid items-center gap-x-12 gap-y-10 sm:mt-28 lg:grid-cols-[1fr_1.15fr]">
+    <div>
+      <h2 class={h2}>On a phone</h2>
+      <p class={prose}>
+        The same app, rearranged for a small screen. Add it to your home screen and it opens like any other app. It comes
+        in light and dark.
+      </p>
+    </div>
+    <div class="grid grid-cols-2 gap-3 sm:gap-6">
+      {
+        (["light", "dark"] as const).map((scheme) => (
+          <div class="overflow-hidden rounded-[22px] border border-line-strong sm:rounded-[30px]">
+            <Screen
+              screen={SCREENS.phone}
+              scheme={scheme}
+              sizes="(min-width: 1024px) 280px, calc(50vw - 28px)"
+              alt={`Gray's Overview on a phone, in the ${scheme} theme: today's date, then the overdue tasks and today's, and a round Add button at the bottom.`}
+            />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mt-20 sm:mt-28">
+    <div class="grid gap-x-12 lg:grid-cols-[1fr_1.15fr]">
+      <h2 class={h2}>From a terminal</h2>
+      <div>
+        <p class:list={[prose, "lg:mt-0"]}>
+          <code class={inline}>gray</code> is the command-line client. It signs in through your browser, adds, lists,
+          edits and completes tasks, and looks after projects, labels and saved filters. It reads the same shorthand as
+          quick add.
+        </p>
+        <p class="mt-4 max-w-[34rem] text-[15px] leading-relaxed text-muted">
+          It runs on macOS and Linux, and for now you build it from source.
+        </p>
+      </div>
+    </div>
+    <div class="mt-10">
+      <Terminal
+        runs={[add, ls, where]}
+        label="gray, in a terminal: adding a task, listing tasks, and listing by a WHERE clause"
+      />
+    </div>
+  </section>
+
+  <section class="mt-20 grid gap-x-12 gap-y-8 sm:mt-28 lg:grid-cols-[1fr_1.15fr]">
+    <div>
+      <h2 class={h2}>From an assistant</h2>
+      <p class={prose}>
+        Gray has an MCP server, so an assistant such as Claude can read and change your tasks. “What's on my plate
+        today?” and “move the dentist to Thursday” become things you can ask. It goes through the same checks as the app,
+        and deleting is marked as such, so a careful assistant asks first.
+      </p>
+    </div>
+    <div class="flex min-w-0 flex-col gap-4 lg:pt-2">
+      <div class="overflow-hidden rounded-xl border border-line bg-raised">
+        <pre class="overflow-x-auto px-4 py-4 text-[11.5px] leading-[1.65] sm:px-5 sm:text-[13px]"><code><span class="text-muted select-none">$ </span><span class="font-medium text-fg">claude mcp add --transport http gray {MCP_URL}</span></code></pre>
+      </div>
+      <p class="text-[15px] leading-relaxed text-muted">
+        That's Claude Code. On claude.ai, add a custom connector with the address <code class="text-[0.9em] text-body"
+          >{MCP_URL}</code
+        >.
+      </p>
+    </div>
+  </section>
+
+  <section class="mt-24 border-t border-line pt-14 sm:mt-32 sm:pt-20">
+    <p class="text-[clamp(2rem,6vw,3.75rem)] leading-none font-black tracking-display">That's about it.</p>
+    <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+      <a class={cta} href={APP_URL}>Sign in or request access</a>
+      <p class="max-w-[34ch] text-[15px] leading-snug text-muted">
+        Gray is invite-only for now. Once you've signed in, you can ask for access.
+      </p>
+    </div>
+  </section>
+</Layout>

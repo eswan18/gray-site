@@ -1,0 +1,16 @@
+// Cloudflare Workers static-assets config. There is no Worker code: Cloudflare
+// serves dist/ directly. This file exists for not_found_handling — without it
+// an unknown URL gets a 404 with an empty body instead of our 404 page.
+{
+  // Must match the project's name in the Cloudflare dashboard.
+  "name": "gray-site",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // Cloudflare builds every pull request with `wrangler preview`, which
+  // refuses to run without this block. Empty is fine: assets and
+  // compatibility settings are inherited from the top level.
+  "previews": {}
+}

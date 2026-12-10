@@ -1,0 +1,9 @@
+$ gray ls
+  b021  Send the Q4 numbers to Priya    p1  today
+  1a7f  Review Jonah's pull request         today              review
+  369a  Pick up dry cleaning                today              errand
+  ce20  Call the plumber about the tap  p2  tomorrow 09:00     repairs
+  2678  Go for a run                        tomorrow        ↻  health
+  d362  Expense the conference hotel        Sat                admin
+  01c9  Renew passport                  p2  Tue                errand
+  b226  Pay rent                            Wed             ↻  bills

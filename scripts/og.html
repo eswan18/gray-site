@@ -1,0 +1,77 @@
+<!doctype html>
+<!--
+  The link-preview image, public/og.png (1200 × 630): the home page's slab,
+  with Gray's mark in its corner. Render it with any headless Chrome, after
+  npm install (it reads the font from node_modules), from the repository's
+  root:
+
+    chrome-headless-shell --hide-scrollbars --window-size=1200,630 \
+      --screenshot=public/og.png "file://$PWD/scripts/og.html"
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Schibsted Grotesk Variable";
+        font-weight: 400 900;
+        src: url("../node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2")
+          format("woff2");
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        background: #f3f3f1;
+        font-family: "Schibsted Grotesk Variable", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .slab {
+        position: absolute;
+        inset: 40px;
+        overflow: hidden;
+        border-radius: 32px;
+        background: #0f0f0e;
+        color: #ededea;
+        padding: 76px 72px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 150px;
+        font-weight: 900;
+        line-height: 0.86;
+        letter-spacing: -0.035em;
+      }
+      p {
+        margin: 34px 0 0;
+        max-width: 15em;
+        font-size: 42px;
+        font-weight: 500;
+        line-height: 1.15;
+        color: #c9c9c3;
+      }
+      svg {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 330px;
+        overflow: visible;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slab">
+      <h1>Gray Tasks</h1>
+      <p>A boring way to keep track of everything you need to do.</p>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <g transform="rotate(-45 100 100)">
+          <rect x="-300" y="30" width="800" height="2.8" fill="#ededea"></rect>
+          <rect x="-300" y="32.8" width="800" height="25.2" fill="#4B4B48"></rect>
+          <rect x="-300" y="58" width="800" height="12" fill="#8E8E8A"></rect>
+          <polyline points="90.8,76.5 90.8,85 109.2,85" fill="none" stroke="#4B4B48" stroke-width="4.2"></polyline>
+        </g>
+      </svg>
+    </div>
+  </body>
+</html>
