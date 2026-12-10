@@ -147,12 +147,9 @@ const frame = "overflow-hidden rounded-xl border border-line-strong";
   </section>
 
   <section class="mt-24 border-t border-line pt-14 sm:mt-32 sm:pt-20">
-    <p class="text-[clamp(2rem,6vw,3.75rem)] leading-none font-black tracking-display">That's about it.</p>
-    <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
-      <a class={cta} href={APP_URL}>Sign in or request access</a>
-      <p class="max-w-[34ch] text-[15px] leading-snug text-muted">
-        Gray is invite-only for now. Once you've signed in, you can ask for access.
-      </p>
-    </div>
+    <p class="max-w-[30ch] text-[clamp(1.4rem,3.4vw,2.25rem)] leading-[1.15] font-medium text-fg">
+      Gray is invite-only for now. Once you've signed in, you can ask for access.
+    </p>
+    <a class:list={[cta, "mt-8"]} href={APP_URL}>Sign in or request access</a>
   </section>
 </Layout>
