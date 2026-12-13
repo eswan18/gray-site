@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Screen from "../components/Screen.astro";
 import { SCREENS } from "../screens";
-import { APP_URL, MCP_URL } from "../config";
+import { APP_URL, CLI_GUIDE_URL, MCP_URL } from "../config";
 
 const cta =
   "inline-flex items-center rounded-full bg-inverse px-6 py-3 text-[17px] font-semibold text-on-inverse hover:opacity-90";
@@ -95,7 +95,10 @@ const frame = "overflow-hidden rounded-xl border border-line-strong";
 
   <section class="mt-20 grid gap-x-12 sm:mt-28 lg:grid-cols-[1fr_1.15fr]">
     <h2 class={h2}>Automation</h2>
-    <p class:list={[prose, "lg:mt-0"]}>Gray offers a full-featured CLI for Mac and Linux.</p>
+    <p class:list={[prose, "lg:mt-0"]}>
+      Gray offers a full-featured <a class="underline underline-offset-2 hover:text-fg" href={CLI_GUIDE_URL}>CLI</a> for Mac
+      and Linux.
+    </p>
   </section>
 
   <section class="mt-20 grid gap-x-12 gap-y-8 sm:mt-28 lg:grid-cols-[1fr_1.15fr]">

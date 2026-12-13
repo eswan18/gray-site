@@ -1,0 +1,25 @@
+---
+// A guide of the docs (src/content/docs/): its title and one line, then its
+// Markdown, styled by src/styles/doc.css.
+import Layout from "./Layout.astro";
+import "../styles/doc.css";
+import { DOCS_URL } from "../config";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <article class="pt-6 sm:pt-12">
+    <a href={DOCS_URL} class="rounded-md text-[15px] font-medium text-muted hover:text-fg">Docs</a>
+    <h1 class="mt-3 text-[clamp(2.5rem,8vw,4.5rem)] leading-none font-black tracking-display">{title}</h1>
+    <p class="mt-5 max-w-[40rem] text-[19px] leading-snug text-body sm:text-[21px]">{description}</p>
+    <div class="doc mt-10 max-w-[52rem] sm:mt-12">
+      <slot />
+    </div>
+  </article>
+</Layout>

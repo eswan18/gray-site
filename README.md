@@ -1,7 +1,8 @@
 # gray-site
 
-The public landing page for [Gray Tasks](https://graytasks.com): one page and a
-404, static HTML built with [Astro](https://astro.build) and Tailwind 4. The app
+The public landing page for [Gray Tasks](https://graytasks.com), with a 404 and
+the docs (`/docs/`), static HTML built with [Astro](https://astro.build) and
+Tailwind 4. The app
 itself, with its web app, command-line client and MCP server, lives in the
 `gray` repository and runs at https://app.graytasks.com.
 
@@ -25,10 +26,49 @@ npm run preview
 | `src/pages/index.astro` | The home page and its copy |
 | `src/screens.ts` | Which screenshots the page shows and how each is cropped |
 | `src/components/Screen.astro` | A screenshot, light or dark to match the reader, and closer-cropped on a phone |
-| `src/components/Terminal.astro` | Real `gray` output, from `src/cli/`; not on the page until the command-line client is announced, which says only that it is coming |
+| `src/cli/` | Real `gray` output: each file a command and what it printed |
+| `src/terminal.mjs` | Draws that output as a terminal; `src/components/Terminal.astro` puts it on an Astro page (none yet) |
+| `src/content/docs/` | The guides, one Markdown file each (below, "Docs") |
+| `src/content.config.ts` | What a guide's front matter holds |
+| `src/pages/docs/` | `/docs/`, the list of guides, and `/docs/<name>/`, each guide |
+| `src/layouts/Guide.astro`, `src/styles/doc.css` | A guide's page and the look of its Markdown |
+| `src/markdown.mjs` | What a guide's Markdown gets beyond the plain: heading links and ```` ```terminal ```` blocks |
 | `src/styles/global.css` | The app's palette (light and dark), the slab, the fonts |
 | `public/` | Favicon, home-screen icon, link-preview image, `screens/` |
 | `scripts/` | What makes the screenshots, the command output and the link-preview image |
+
+## Docs
+
+Each guide is one Markdown file in `src/content/docs/`, served at
+`/docs/<file name>/` and listed on `/docs/` in order of title, with its description
+under it:
+
+````markdown
+---
+title: The command line
+description: Install gray, the command-line client, and manage your tasks from a terminal.
+---
+
+Text, `## Headings` (each gets a link to itself), and commands:
+
+```sh
+gray ls --all
+```
+````
+
+Real `gray` output goes in a ```` ```terminal ```` block naming files of
+`src/cli/`, one to a line; it is drawn as a terminal, each command with what it
+printed:
+
+````markdown
+```terminal
+done.txt
+edit.txt
+```
+````
+
+Output a guide needs that `src/cli/` lacks is captured as the next section
+says, never typed.
 
 ## Screenshots
 
@@ -58,11 +98,22 @@ it to run them:
    The first seeds the data and writes PNGs of each screen, desktop (1280 px
    wide, at 2x) and phone (390 px, at 3x), light and dark. The second makes the
    same kind of data with `gray` itself and writes each command and its output
-   as `cli-*.txt`. Neither is committed to the app's repository.
+   as `cli-*.txt`, the landing page's and the docs' guide's in one session, so
+   that their short ids agree. Neither is committed to the app's repository.
+   The second needs only Docker, not the web app or the browser.
 
 2. Here: `npm run screens -- /tmp/gray-shots`. It crops each capture as
    `src/screens.ts` says, writes WebP at 1x and 2x to `public/screens/`, and
-   copies the command output to `src/cli/`.
+   copies the command output to `src/cli/`. It needs the screenshots; to take
+   only the command output, copy it yourself:
+
+   ```bash
+   for f in /tmp/gray-shots/cli-*.txt; do cp "$f" "src/cli/${f##*/cli-}"; done
+   ```
+
+   New output changes the short ids and dates, so check that the commands a
+   guide shows without output (`src/content/docs/`) still use the captures'
+   short ids.
 
 3. Look at the page. If the app's layout has moved, adjust the crops in
    `src/screens.ts`; if what a screenshot shows has changed, update its alt

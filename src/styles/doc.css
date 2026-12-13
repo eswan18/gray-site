@@ -1,0 +1,160 @@
+/*
+ * A guide's Markdown (src/layouts/Guide.astro), in the site's palette and type.
+ * Only the Markdown's own elements are styled: the rules name direct children
+ * of .doc, or code outside a pre, so that a ```terminal block, drawn with
+ * Tailwind's classes as Terminal.astro draws it, is left as it is.
+ */
+
+.doc {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--gray-body);
+  overflow-wrap: break-word;
+}
+@media (min-width: 640px) {
+  .doc {
+    font-size: 18px;
+  }
+}
+
+.doc > * + * {
+  margin-top: 1.1em;
+}
+
+/* Prose keeps a readable measure; commands, output and tables may run wider,
+   so that a line of gray's output fits on a desktop. */
+.doc > :not(pre, figure, table) {
+  max-width: 42rem;
+}
+
+.doc > h2 {
+  margin-top: 3rem;
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--gray-fg);
+}
+.doc > h3 {
+  margin-top: 2rem;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--gray-fg);
+}
+@media (min-width: 640px) {
+  .doc > h2 {
+    font-size: 30px;
+  }
+}
+.doc > h2 + *,
+.doc > h3 + * {
+  margin-top: 0.75em;
+}
+.doc > h2,
+.doc > h3 {
+  scroll-margin-top: 1.5rem;
+}
+
+/* Each heading's "#" link to itself (src/markdown.mjs): shown on hover or
+   focus, and always where nothing can hover. */
+.doc .heading-link {
+  margin-left: 0.35em;
+  font-weight: 500;
+  color: var(--gray-muted);
+  text-decoration: none;
+  opacity: 0;
+}
+.doc :is(h2, h3):hover .heading-link,
+.doc .heading-link:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .doc .heading-link {
+    opacity: 1;
+    color: var(--gray-mid);
+  }
+}
+
+.doc a:not(.heading-link) {
+  color: var(--gray-fg);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.doc > ul,
+.doc > ol {
+  padding-left: 1.25em;
+}
+.doc > ul {
+  list-style: disc;
+}
+.doc > ol {
+  list-style: decimal;
+}
+.doc li + li {
+  margin-top: 0.35em;
+}
+
+.doc :not(pre) > code {
+  font-size: 0.86em;
+  color: var(--gray-fg);
+  background: var(--gray-chip);
+  border-radius: 6px;
+  padding: 0.12em 0.35em;
+  /* A line may break after a hyphen, which would split --every in two. */
+  white-space: nowrap;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Commands, as a ```terminal block draws them, without the prompt. */
+.doc > pre {
+  overflow-x: auto;
+  border: 1px solid var(--gray-line);
+  border-radius: 18px; /* the radius-xl of global.css */
+  background: var(--gray-raised);
+  padding: 1rem;
+  font-size: 11.5px;
+  line-height: 1.65;
+  font-weight: 500;
+  color: var(--gray-fg);
+}
+@media (min-width: 640px) {
+  .doc > pre {
+    padding: 1rem 1.25rem;
+    font-size: 13px;
+  }
+}
+.doc > pre,
+.doc > figure {
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+}
+
+/* A table scrolls sideways rather than widen the page. */
+.doc > table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.doc th,
+.doc td {
+  padding: 0.55em 1.25em 0.55em 0;
+  border-bottom: 1px solid var(--gray-line);
+  text-align: left;
+  vertical-align: top;
+}
+.doc th {
+  font-weight: 600;
+  color: var(--gray-fg);
+  border-bottom-color: var(--gray-line-strong);
+}
+.doc th:last-child,
+.doc td:last-child {
+  padding-right: 0;
+}

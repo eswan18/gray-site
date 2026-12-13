@@ -1,4 +1,4 @@
 $ gray ls --where "priority <= 2 AND due_date < CURRENT_DATE + 7"
-  b021  Send the Q4 numbers to Priya    p1  today
-  ce20  Call the plumber about the tap  p2  tomorrow 09:00  repairs
-  01c9  Renew passport                  p2  Tue             errand
+  3214  Send the Q4 numbers to Priya    p1  today
+  8d56  Call the plumber about the tap  p2  Fri 09:00  repairs
+  697c  Renew passport                  p2  Fri        errand
