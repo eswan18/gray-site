@@ -38,6 +38,21 @@ This opens your browser to sign in, and keeps you signed in on this machine. Gra
 
 Over SSH, or anywhere without a browser, run `gray login --no-browser`. It prints an address to open in any browser; once you have signed in, the browser lands on an address that does not load. Copy that address and paste it back into gray.
 
+## Shell completion
+
+```sh
+# zsh: in ~/.zshrc, after compinit
+source <(gray completion zsh)
+
+# bash, with the bash-completion package: in ~/.bashrc
+source <(gray completion bash)
+
+# fish
+gray completion fish > ~/.config/fish/completions/gray.fish
+```
+
+Completion offers commands, flags, your tasks' short ids, and the names of your projects, labels and saved filters.
+
 ## Add a task
 
 gray reads a task's details from its title:
@@ -127,21 +142,6 @@ gray ls --where "is_overdue" --json
 ```
 
 Errors go to standard error. Without a terminal there is no list to pick from and no question, so give each command a task's id, and `gray rm` `--yes`. Add tasks with `gray add --literal`, which takes the title exactly as given.
-
-## Shell completion
-
-```sh
-# zsh: in ~/.zshrc, after compinit
-source <(gray completion zsh)
-
-# bash, with the bash-completion package: in ~/.bashrc
-source <(gray completion bash)
-
-# fish
-gray completion fish > ~/.config/fish/completions/gray.fish
-```
-
-Completion offers commands, flags, your tasks' short ids, and the names of your projects, labels and saved filters.
 
 ## More
 
