@@ -87,7 +87,14 @@ There is no linter, formatter or test suite; don't invent commands for them.
   classic Pages project. A static-assets Worker returns an empty 404 unless
   `wrangler.jsonc` sets `not_found_handling`, which is why that file exists.
 - `name` in `wrangler.jsonc` must match the project's name in the Cloudflare
-  dashboard. Pushing to `main` deploys; there is no staging.
+  dashboard. A commit on `main` deploys; there is no staging.
+- **Work on a branch; `main` changes only by pull request**, squash-merged by
+  the owner, never by a direct push. Cloudflare builds each pull request as a
+  preview (its address is in the pull request's checks), which is where a
+  change is looked at before it is live. The repository allows only squash
+  merges and deletes a merged branch. GitHub does not enforce the rest: a
+  ruleset on a private repository needs a paid plan, so nothing refuses a push
+  to `main`. Don't make one.
 - Pin every GitHub Action to a full commit SHA with its version in a trailing
   comment.
 - `public/_redirects` holds the site's one redirect: `/install.sh` goes to the
