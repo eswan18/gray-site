@@ -66,6 +66,10 @@ There is no linter, formatter or test suite; don't invent commands for them.
   dashboard. Pushing to `main` deploys; there is no staging.
 - Pin every GitHub Action to a full commit SHA with its version in a trailing
   comment.
+- `public/_redirects` holds the site's one redirect: `/install.sh` goes to the
+  install script in the `gray` repository, which owns it (its
+  `docs/deploy-runbook.md`, "Releasing the command-line client"). Keep it a
+  302, and never copy the script here.
 
 ## Verifying a change
 

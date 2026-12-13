@@ -1,0 +1,7 @@
+# Cloudflare applies these before serving a file. One rule to a line:
+# [source] [destination] [status].
+
+# gray's install script (curl -fsSL https://graytasks.com/install.sh | sh)
+# lives in the gray repository. This is the address people copy, so only this
+# line changes if the script moves. 302, so nothing remembers the old target.
+/install.sh https://raw.githubusercontent.com/eswan18/gray/main/install.sh 302
