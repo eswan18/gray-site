@@ -1,0 +1,28 @@
+---
+// The docs' index: every guide in src/content/docs/, by title, with its one line.
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { DOCS_URL } from "../../config";
+
+const guides = (await getCollection("docs")).sort((a, b) => a.data.title.localeCompare(b.data.title));
+---
+
+<Layout title="Docs" description="Guides to Gray Tasks.">
+  <section class="pt-6 sm:pt-12">
+    <h1 class="text-[clamp(2.5rem,8vw,4.5rem)] leading-none font-black tracking-display">Docs</h1>
+    <ul class="mt-10 max-w-[42rem] border-t border-line sm:mt-12">
+      {
+        guides.map((guide) => (
+          <li class="border-b border-line">
+            <a href={`${DOCS_URL}${guide.id}/`} class="group block rounded-md py-5">
+              <span class="text-[22px] leading-tight font-extrabold tracking-heading underline-offset-4 group-hover:underline">
+                {guide.data.title}
+              </span>
+              <span class="mt-1.5 block text-[17px] leading-snug text-body">{guide.data.description}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Layout>

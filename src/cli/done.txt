@@ -1,0 +1,3 @@
+$ gray done b41f e297
+  ✓ Pick up dry cleaning   (undo: gray reopen b41f)
+  ✓ Go for a run   next due Wed 2026-12-16   (undo: gray reopen e297)

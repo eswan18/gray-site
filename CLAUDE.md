@@ -4,13 +4,15 @@ Guidance for Claude Code when working in this repository.
 
 ## What this is
 
-The public landing page for Gray Tasks, static HTML built with Astro 7 and
-Tailwind 4, served at `https://graytasks.com` by Cloudflare (see "Deployment").
-The app is the `gray` repository, at `https://app.graytasks.com`; this repo has
-no backend, no auth and no tests, and reads nothing from the app at build or run
-time.
+The public landing page for Gray Tasks and its docs, static HTML built with
+Astro 7 and Tailwind 4, served at `https://graytasks.com` by Cloudflare (see
+"Deployment"). The app is the `gray` repository, at `https://app.graytasks.com`;
+this repo has no backend, no auth and no tests, and reads nothing from the app
+at build or run time.
 
-Pages: `/` and `/404`.
+Pages: `/`, `/404`, `/docs/` (the docs' index) and `/docs/<name>/`, a guide
+for each Markdown file `src/content/docs/<name>.md` (today only `cli.md`, at
+`/docs/cli/`, the guide to `gray`, the command-line client).
 
 ## Commands
 
@@ -55,7 +57,29 @@ There is no linter, formatter or test suite; don't invent commands for them.
   update the favicon, `public/favicon-32.png` and `public/apple-touch-icon.png`
   (the app's `icon-32.png` and `icon-180.png`), both drawings, and re-render
   `public/og.png`.
-- **All links and addresses live in `src/config.ts`.**
+- **All links and addresses live in `src/config.ts`**, except in a guide's
+  Markdown, which cannot import it: there, write them out as `src/config.ts`
+  has them.
+- **A guide says each thing once, plainly**, in the landing page's voice, and
+  covers the common path, not everything: the app's manual (`docs/cli.md`) and
+  `gray help` are the full reference, and the guide says so. Check every
+  command, flag and behaviour against the manual and against the released
+  binary's own help (`gray help <command>`); where they disagree, the binary
+  is right. Don't name the app's repository or link to GitHub from a page:
+  whether to advertise it is undecided.
+- **Command output in a guide is a ```` ```terminal ```` block** whose lines
+  name files of `src/cli/` (`src/markdown.mjs` draws them, as `Terminal.astro`
+  does, through `src/terminal.mjs`). Never type output into a page; a command
+  without a capture is shown in a plain ```` ```sh ```` block, without output.
+  Short ids in a guide's other commands are the captures' own, so that the
+  page reads as one session.
+- **Markdown has no syntax highlighter** (`markdown.syntaxHighlight: false`):
+  a highlighter's colours are not the app's. `src/styles/doc.css` styles a
+  guide from the palette.
+- **Rendered Markdown is cached** between builds in `node_modules/.astro`
+  until the Markdown or Astro's config changes. `src/markdown.mjs` puts a
+  digest of `src/cli/` into the config, so new captures show on the next
+  build; restart `npm run dev` after changing them.
 
 ## Deployment
 

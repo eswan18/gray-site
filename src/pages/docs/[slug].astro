@@ -1,0 +1,17 @@
+---
+// Each guide in src/content/docs/, at /docs/<its file name>/.
+import { getCollection, render } from "astro:content";
+import Guide from "../../layouts/Guide.astro";
+
+export async function getStaticPaths() {
+  const guides = await getCollection("docs");
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const { Content } = await render(guide);
+---
+
+<Guide title={guide.data.title} description={guide.data.description}>
+  <Content />
+</Guide>

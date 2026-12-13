@@ -11,3 +11,7 @@ export const APP_URL = "https://app.graytasks.com";
 export const MCP_URL = "https://app.graytasks.com/mcp";
 
 export const ABOUT_URL = "https://ethanswan.com";
+
+/** The docs' index, and the guide to gray, the command-line client (src/content/docs/cli.md). */
+export const DOCS_URL = "/docs/";
+export const CLI_GUIDE_URL = `${DOCS_URL}cli/`;
